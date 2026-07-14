@@ -76,18 +76,18 @@ const normCat = c => NORM_CAT[c] || c;
 
 // ── Palette — brighter, higher contrast ───────────────────────────────────────
 const P = {
-  income:  "#6ee7a0",  // brighter green
-  expense: "#fca5a5",  // brighter red
-  surplus: "#93c5fd",  // brighter blue
-  invest:  "#c4b5fd",  // brighter purple
-  gold:    "#fbbf24",  // brighter gold
-  text:    "#f4f0e8",  // bright main text
-  sub:     "#c4bfb5",  // bright secondary text
-  muted:   "#8a8480",  // muted text
-  border:  "rgba(255,255,255,0.12)",
-  cardBg:  "rgba(255,255,255,0.05)",
+  income:  "#16a34a",  // brighter green
+  expense: "#dc2626",  // brighter red
+  surplus: "#2563eb",  // brighter blue
+  invest:  "#7c3aed",  // brighter purple
+  gold:    "#16a34a",  // brighter gold
+  text:    "#0f172a",  // bright main text
+  sub:     "#475569",  // bright secondary text
+  muted:   "#94a3b8",  // muted text
+  border:  "#e2e8f0",
+  cardBg:  "#ffffff",
 };
-const PIE_C = ["#fbbf24","#93c5fd","#6ee7a0","#fca5a5","#c4b5fd","#6ee7b7","#fdba74","#f0abfc","#67e8f9","#bef264","#fb923c"];
+const PIE_C = ["#f59e0b","#3b82f6","#16a34a","#ef4444","#8b5cf6","#10b981","#f97316","#d946ef","#06b6d4","#84cc16","#ea580c"];
 
 // ── Rótulo customizado da rosca ───────────────────────────────────────────────
 // Posiciona a % no centro de cada fatia (dominio escuro p/ contraste sobre a cor)
@@ -99,7 +99,7 @@ const renderPieLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent })
   const x = cx + r * Math.cos(-midAngle * RAD);
   const y = cy + r * Math.sin(-midAngle * RAD);
   return (
-    <text x={x} y={y} fill="#0a0a0f" fontSize={11} fontWeight={800}
+    <text x={x} y={y} fill="#ffffff" fontSize={11} fontWeight={800}
       textAnchor="middle" dominantBaseline="central" style={{ pointerEvents: "none" }}>
       {(percent * 100).toFixed(0)}%
     </text>
@@ -245,7 +245,7 @@ function buildInstallmentSummary() {
 const CTooltip = ({ active, payload, label }) => {
   if (!active || !payload?.length) return null;
   return (
-    <div style={{ background: "rgba(10,10,18,0.98)", border: `1px solid rgba(${hexRgb(P.gold)},0.4)`, borderRadius: 10, padding: "10px 16px", fontSize: 13, color: P.text }}>
+    <div style={{ background: "#ffffff", border: `1px solid rgba(${hexRgb(P.gold)},0.4)`, borderRadius: 10, padding: "10px 16px", fontSize: 13, color: P.text }}>
       <p style={{ color: P.gold, fontWeight: 800, marginBottom: 6 }}>{label}</p>
       {payload.map((p, i) => <p key={i} style={{ color: p.color, margin: "3px 0", fontWeight: 600 }}>{p.name}: {fmt(p.value)}</p>)}
     </div>
@@ -256,7 +256,7 @@ const CTooltip = ({ active, payload, label }) => {
 function ProgressBar({ paid, total, color = P.gold }) {
   const pct = Math.round((paid / total) * 100);
   return (
-    <div style={{ width: "100%", background: "rgba(255,255,255,0.08)", borderRadius: 99, height: 7, overflow: "hidden" }}>
+    <div style={{ width: "100%", background: "#e2e8f0", borderRadius: 99, height: 7, overflow: "hidden" }}>
       <div style={{ width: `${pct}%`, background: `linear-gradient(90deg,${color},${color}bb)`, height: "100%", borderRadius: 99, transition: "width 0.4s" }} />
     </div>
   );
@@ -277,27 +277,27 @@ function LoginScreen() {
   };
 
   return (
-    <div style={{ minHeight: "100vh", background: "#08080f", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'DM Sans','Segoe UI',sans-serif", padding: 20 }}>
-      <div style={{ background: "rgba(255,255,255,0.05)", border: `1px solid ${P.border}`, borderRadius: 18, padding: "40px 32px", width: "100%", maxWidth: 380 }}>
+    <div style={{ minHeight: "100vh", background: "#f8fafc", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'DM Sans','Segoe UI',sans-serif", padding: 20 }}>
+      <div style={{ background: "#ffffff", border: `1px solid ${P.border}`, borderRadius: 18, padding: "40px 32px", width: "100%", maxWidth: 380 }}>
         <div style={{ textAlign: "center", marginBottom: 32 }}>
-          <div style={{ fontSize: 30, fontWeight: 900, background: `linear-gradient(90deg,${P.gold},#fde68a)`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", marginBottom: 8 }}>◈ FinançasPro</div>
+          <div style={{ fontSize: 30, fontWeight: 900, background: `linear-gradient(90deg,${P.gold},#4ade80)`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", marginBottom: 8 }}>◈ FinançasPro</div>
           <div style={{ fontSize: 14, color: P.sub, fontWeight: 500 }}>Acesse sua conta</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <div>
             <label style={{ fontSize: 12, color: P.sub, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", display: "block", marginBottom: 6 }}>E-mail</label>
-            <input style={{ background: "rgba(255,255,255,0.07)", border: `1px solid ${P.border}`, borderRadius: 10, padding: "12px 14px", color: P.text, fontSize: 15, width: "100%", outline: "none", boxSizing: "border-box", fontWeight: 500 }}
+            <input style={{ background: "#f8fafc", border: `1px solid ${P.border}`, borderRadius: 10, padding: "12px 14px", color: P.text, fontSize: 15, width: "100%", outline: "none", boxSizing: "border-box", fontWeight: 500 }}
               type="email" placeholder="seu@email.com" value={email}
               onChange={e => setEmail(e.target.value)} onKeyDown={e => e.key === "Enter" && handleLogin()} />
           </div>
           <div>
             <label style={{ fontSize: 12, color: P.sub, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", display: "block", marginBottom: 6 }}>Senha</label>
-            <input style={{ background: "rgba(255,255,255,0.07)", border: `1px solid ${P.border}`, borderRadius: 10, padding: "12px 14px", color: P.text, fontSize: 15, width: "100%", outline: "none", boxSizing: "border-box", fontWeight: 500 }}
+            <input style={{ background: "#f8fafc", border: `1px solid ${P.border}`, borderRadius: 10, padding: "12px 14px", color: P.text, fontSize: 15, width: "100%", outline: "none", boxSizing: "border-box", fontWeight: 500 }}
               type="password" placeholder="••••••••" value={password}
               onChange={e => setPassword(e.target.value)} onKeyDown={e => e.key === "Enter" && handleLogin()} />
           </div>
-          {error && <div style={{ fontSize: 13, color: P.expense, padding: "10px 14px", background: "rgba(252,165,165,0.1)", borderRadius: 10, fontWeight: 600 }}>{error}</div>}
-          <button style={{ background: `linear-gradient(135deg,${P.gold},#f59e0b)`, border: "none", borderRadius: 10, padding: "14px", color: "#0a0a0f", fontWeight: 800, fontSize: 15, cursor: "pointer", marginTop: 4 }}
+          {error && <div style={{ fontSize: 13, color: P.expense, padding: "10px 14px", background: "rgba(220,38,38,0.08)", borderRadius: 10, fontWeight: 600 }}>{error}</div>}
+          <button style={{ background: `linear-gradient(135deg,${P.gold},#15803d)`, border: "none", borderRadius: 10, padding: "14px", color: "#ffffff", fontWeight: 800, fontSize: 15, cursor: "pointer", marginTop: 4 }}
             onClick={handleLogin} disabled={loading}>
             {loading ? "Entrando..." : "Entrar"}
           </button>
@@ -318,7 +318,7 @@ export default function App() {
     return () => subscription.unsubscribe();
   }, []);
 
-  if (loading) return <div style={{ minHeight: "100vh", background: "#08080f", display: "flex", alignItems: "center", justifyContent: "center", color: P.gold, fontSize: 15, fontFamily: "'DM Sans',sans-serif", fontWeight: 700 }}>Carregando...</div>;
+  if (loading) return <div style={{ minHeight: "100vh", background: "#f8fafc", display: "flex", alignItems: "center", justifyContent: "center", color: P.gold, fontSize: 15, fontFamily: "'DM Sans',sans-serif", fontWeight: 700 }}>Carregando...</div>;
   if (!session) return <LoginScreen />;
   return <Dashboard session={session} />;
 }
@@ -875,20 +875,20 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
   const grid4 = { display:"grid", gridTemplateColumns: mob?"1fr 1fr":"repeat(4,1fr)", gap:12, marginBottom:18 };
 
   const S = {
-    app:    { minHeight:"100vh", background:"#08080f", fontFamily:"'DM Sans','Segoe UI',sans-serif", color:P.text },
-    card:   { background:"rgba(255,255,255,0.05)", border:`1px solid ${P.border}`, borderRadius:14, padding: mob?"14px 16px":"18px 22px" },
-    inp:    { background:"rgba(255,255,255,0.08)", border:`1px solid ${P.border}`, borderRadius:10, padding:"10px 13px", color:P.text, fontSize:14, width:"100%", outline:"none", boxSizing:"border-box", fontWeight:500 },
-    sel:    { background:"rgba(12,12,20,0.95)", border:`1px solid ${P.border}`, borderRadius:10, padding:"10px 13px", color:P.text, fontSize:14, width:"100%", outline:"none", cursor:"pointer", boxSizing:"border-box", fontWeight:500 },
+    app:    { minHeight:"100vh", background:"#f8fafc", fontFamily:"'DM Sans','Segoe UI',sans-serif", color:P.text },
+    card:   { background:"#ffffff", border:`1px solid ${P.border}`, borderRadius:14, padding: mob?"14px 16px":"18px 22px" },
+    inp:    { background:"#e2e8f0", border:`1px solid ${P.border}`, borderRadius:10, padding:"10px 13px", color:P.text, fontSize:14, width:"100%", outline:"none", boxSizing:"border-box", fontWeight:500 },
+    sel:    { background:"#ffffff", border:`1px solid ${P.border}`, borderRadius:10, padding:"10px 13px", color:P.text, fontSize:14, width:"100%", outline:"none", cursor:"pointer", boxSizing:"border-box", fontWeight:500 },
     th:     { textAlign:"left", color:P.muted, fontWeight:700, fontSize:11, textTransform:"uppercase", letterSpacing:1, padding:"8px 10px", borderBottom:`1px solid ${P.border}` },
-    td:     { padding:"9px 10px", borderBottom:"1px solid rgba(255,255,255,0.05)", verticalAlign:"middle", fontSize: mob?12:13 },
+    td:     { padding:"9px 10px", borderBottom:"1px solid #ffffff", verticalAlign:"middle", fontSize: mob?12:13 },
     secT:   { fontSize:12, fontWeight:800, textTransform:"uppercase", letterSpacing:2, color:P.gold, marginBottom:14 },
     fGrp:   { display:"flex", flexDirection:"column", gap:5, flex:1, minWidth: mob?140:90 },
     fLbl:   { fontSize:11, color:P.sub, letterSpacing:1, textTransform:"uppercase", fontWeight:700 },
     row:    { display:"flex", gap:10, alignItems:"flex-end", flexWrap:"wrap", marginBottom:10 },
-    btn:    (c=P.gold)=>({ background:`linear-gradient(135deg,${c},${c}cc)`, border:"none", borderRadius:10, padding:"10px 18px", color:"#08080f", fontWeight:800, fontSize:13, cursor:"pointer", whiteSpace:"nowrap" }),
+    btn:    (c=P.gold)=>({ background:`linear-gradient(135deg,${c},${c}cc)`, border:"none", borderRadius:10, padding:"10px 18px", color:"#f8fafc", fontWeight:800, fontSize:13, cursor:"pointer", whiteSpace:"nowrap" }),
     btnD:   { background:"transparent", border:`1px solid rgba(${hexRgb(P.expense)},0.35)`, borderRadius:8, padding:"5px 10px", color:P.expense, fontSize:12, cursor:"pointer", fontWeight:600 },
     bdg:    (c)=>({ display:"inline-block", padding:"3px 10px", borderRadius:20, fontSize:12, fontWeight:700, background:`rgba(${hexRgb(c)},0.18)`, color:c, border:`1px solid rgba(${hexRgb(c)},0.3)` }),
-    statC:  (c)=>({ background:`linear-gradient(135deg,rgba(${hexRgb(c)},0.1),rgba(0,0,0,0.4))`, border:`1px solid rgba(${hexRgb(c)},0.3)`, borderRadius:14, padding: mob?"14px 16px":"16px 20px" }),
+    statC:  (c)=>({ background:`linear-gradient(135deg,rgba(${hexRgb(c)},0.1),rgba(255,255,255,0.85))`, border:`1px solid rgba(${hexRgb(c)},0.3)`, borderRadius:14, padding: mob?"14px 16px":"16px 20px" }),
   };
 
   const TABS = [
@@ -901,16 +901,16 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
     {id:"importar",    label: mob?"📥":"Importar"},
   ];
 
-  if (dbLoading) return <div style={{ minHeight:"100vh", background:"#08080f", display:"flex", alignItems:"center", justifyContent:"center", color:P.gold, fontSize:15, fontFamily:"'DM Sans',sans-serif", fontWeight:700 }}>Carregando seus dados...</div>;
+  if (dbLoading) return <div style={{ minHeight:"100vh", background:"#f8fafc", display:"flex", alignItems:"center", justifyContent:"center", color:P.gold, fontSize:15, fontFamily:"'DM Sans',sans-serif", fontWeight:700 }}>Carregando seus dados...</div>;
 
   return (
     <div style={S.app}>
 
       {notif && (
         <div style={{ position:"fixed", top:70, right: mob?12:22, left: mob?12:"auto", zIndex:999, padding:"12px 18px", borderRadius:12, fontSize:14, fontWeight:700,
-          background:notif.ok?"rgba(110,231,160,0.12)":"rgba(252,165,165,0.12)",
+          background:notif.ok?"rgba(22,163,74,0.10)":"rgba(220,38,38,0.10)",
           border:`1px solid ${notif.ok?P.income:P.expense}`, color:notif.ok?P.income:P.expense,
-          boxShadow:"0 8px 32px rgba(0,0,0,0.5)", textAlign:"center" }}>
+          boxShadow:"0 8px 32px rgba(15,23,42,0.15)", textAlign:"center" }}>
           {notif.msg}
         </div>
       )}
@@ -919,7 +919,7 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
       <header style={{ background:"linear-gradient(135deg,#0d0d18,#12121f)", borderBottom:`1px solid rgba(${hexRgb(P.gold)},0.25)`,
         padding: mob?"0 14px":"0 24px", display:"flex", alignItems:"center", justifyContent:"space-between",
         height:56, position:"sticky", top:0, zIndex:100 }}>
-        <span style={{ fontSize: mob?15:18, fontWeight:900, background:`linear-gradient(90deg,${P.gold},#fde68a)`, WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent", whiteSpace:"nowrap" }}>
+        <span style={{ fontSize: mob?15:18, fontWeight:900, background:`linear-gradient(90deg,${P.gold},#4ade80)`, WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent", whiteSpace:"nowrap" }}>
           ◈ {mob?"":"FinançasPro"}
         </span>
         <nav style={{ display:"flex", gap:2, overflowX:"auto", flex:1, margin:"0 10px", justifyContent:"center" }}>
@@ -927,7 +927,7 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
             <button key={t.id} onClick={()=>setTab(t.id)} style={{
               padding: mob?"6px 10px":"6px 13px", borderRadius:8, border:"none", cursor:"pointer",
               fontSize: mob?13:12, fontWeight:700, whiteSpace:"nowrap",
-              background:tab===t.id?"rgba(251,191,36,0.15)":"transparent",
+              background:tab===t.id?"rgba(22,163,74,0.12)":"transparent",
               color:tab===t.id?P.gold:P.muted,
               borderBottom:tab===t.id?`2px solid ${P.gold}`:"2px solid transparent",
               transition:"all 0.2s" }}>
@@ -974,7 +974,7 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
               <div style={S.secT}>Receitas × Despesas 2026</div>
               <ResponsiveContainer width="100%" height={mob?200:240}>
                 <BarChart data={monthSummary} barGap={2}>
-                  <CartesianGrid stroke="rgba(255,255,255,0.05)" vertical={false}/>
+                  <CartesianGrid stroke="#ffffff" vertical={false}/>
                   <XAxis dataKey="label" tick={{fontSize:10,fill:P.muted,fontWeight:600}} axisLine={false} tickLine={false}/>
                   <YAxis tick={{fontSize:10,fill:P.muted}} axisLine={false} tickLine={false} tickFormatter={v=>"R$"+(v/1000).toFixed(0)+"k"}/>
                   <Tooltip content={<CTooltip/>}/>
@@ -1012,7 +1012,7 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
             <div style={S.secT}>Breakdown por Categoria</div>
             <div style={{ display:"grid", gridTemplateColumns: mob?"1fr 1fr":"repeat(auto-fill,minmax(190px,1fr))", gap:8 }}>
               {expCats.map((c,i)=>(
-                <div key={c.name} style={{ display:"flex", justifyContent:"space-between", alignItems:"center", padding:"10px 14px", borderRadius:10, background:"rgba(255,255,255,0.04)", border:`1px solid rgba(${hexRgb(PIE_C[i%PIE_C.length])},0.25)` }}>
+                <div key={c.name} style={{ display:"flex", justifyContent:"space-between", alignItems:"center", padding:"10px 14px", borderRadius:10, background:"#f1f5f9", border:`1px solid rgba(${hexRgb(PIE_C[i%PIE_C.length])},0.25)` }}>
                   <span style={{ fontSize:12, color:P.sub, fontWeight:600 }}>{c.name}</span>
                   <span style={{ fontSize:13, fontWeight:800, color:PIE_C[i%PIE_C.length] }}>{fmt(c.value)}</span>
                 </div>
@@ -1046,7 +1046,7 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
                         <button style={{...S.btnD,marginLeft:8,padding:"1px 7px"}} onClick={()=>delBudget(b.id)}>✕</button>
                       </span>
                     </div>
-                    <div style={{height:9,borderRadius:6,background:"rgba(255,255,255,0.06)",overflow:"hidden"}}>
+                    <div style={{height:9,borderRadius:6,background:"#f1f5f9",overflow:"hidden"}}>
                       <div style={{height:"100%",width:`${Math.min(b.pct,100)}%`,background:color,borderRadius:6,transition:"width .3s"}}/>
                     </div>
                   </div>
@@ -1131,7 +1131,7 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
                       op.val==="receita"?P.income:
                       op.val==="parcelado"?P.surplus:
                       op.val==="recorrente"?P.invest:P.expense
-                    )},0.18)`:"rgba(255,255,255,0.05)",
+                    )},0.18)`:"#ffffff",
                     color: active?(
                       op.val==="receita"?P.income:
                       op.val==="parcelado"?P.surplus:
@@ -1226,14 +1226,14 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
 
             {/* Preview parcelado */}
             {txF.modo==="parcelado"&&+txF.parcelas>1&&+txF.amount>0&&(
-              <div style={{marginTop:10,fontSize:13,color:P.surplus,padding:"8px 14px",background:"rgba(147,197,253,0.08)",borderRadius:10,fontWeight:600}}>
+              <div style={{marginTop:10,fontSize:13,color:P.surplus,padding:"8px 14px",background:"rgba(37,99,235,0.07)",borderRadius:10,fontWeight:600}}>
                 💳 {txF.parcelas}x de <strong>{fmt(+txF.amount/+txF.parcelas)}</strong> — de <strong>{lbl(txF.ym)}</strong> até <strong>{lbl(addM(txF.ym,(+txF.parcelas||1)-1))}</strong>
               </div>
             )}
 
             {/* Preview recorrente */}
             {txF.modo==="recorrente"&&+txF.amount>0&&txF.endYM&&(
-              <div style={{marginTop:10,fontSize:13,color:P.invest,padding:"8px 14px",background:"rgba(196,181,253,0.08)",borderRadius:10,fontWeight:600}}>
+              <div style={{marginTop:10,fontSize:13,color:P.invest,padding:"8px 14px",background:"rgba(124,58,237,0.07)",borderRadius:10,fontWeight:600}}>
                 🔄 <strong>{fmt(+txF.amount)}/mês</strong> de <strong>{lbl(txF.ym)}</strong> até <strong>{lbl(txF.endYM)}</strong>
               </div>
             )}
@@ -1271,7 +1271,7 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
                     {CATS_EXP.map(c=><option key={c}>{c}</option>)}
                     {CATS_INC.map(c=><option key={c}>{c}</option>)}
                   </select>
-                  <button style={{...S.btn(P.income),padding:"6px 12px",fontSize:12,color:"#08080f"}} onClick={bulkConfirm}>✓ Confirmar pagos</button>
+                  <button style={{...S.btn(P.income),padding:"6px 12px",fontSize:12,color:"#f8fafc"}} onClick={bulkConfirm}>✓ Confirmar pagos</button>
                   <button style={{...S.btn(P.expense),padding:"6px 12px",fontSize:12}} onClick={bulkDelete}>✕ Excluir</button>
                   <button style={{...S.btn(P.muted),padding:"6px 12px",fontSize:12,color:P.text}} onClick={clearSel}>Limpar seleção</button>
                 </div>
@@ -1302,7 +1302,7 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
                         <td style={S.td}><span style={{fontSize:12,fontWeight:700,color:stStyle.color}}>{stStyle.label}</span></td>
                         <td style={{...S.td,display:"flex",gap:6,alignItems:"center"}}>
                           {st!=="confirmed"&&st!=="future"&&(
-                            <button style={{...S.btn(P.income),padding:"4px 10px",fontSize:11,color:"#08080f"}}
+                            <button style={{...S.btn(P.income),padding:"4px 10px",fontSize:11,color:"#f8fafc"}}
                               onClick={()=>openConfirm(e)}>✓</button>
                           )}
                           {st==="future"&&(
@@ -1339,7 +1339,7 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
                 const pct = Math.round((item.paid/item.total)*100);
                 const color = PIE_C[i%PIE_C.length];
                 return(
-                  <div key={item.name} style={{background:"rgba(255,255,255,0.03)",border:`1px solid rgba(${hexRgb(color)},0.2)`,borderRadius:12,padding:"14px 18px"}}>
+                  <div key={item.name} style={{background:"#f1f5f9",border:`1px solid rgba(${hexRgb(color)},0.2)`,borderRadius:12,padding:"14px 18px"}}>
                     <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:10,flexWrap:"wrap",gap:8}}>
                       <div>
                         <div style={{fontWeight:800,fontSize:14,color:P.text,marginBottom:3}}>{item.name}</div>
@@ -1377,7 +1377,7 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
                   let count=0,ym=r.start_ym;while(ym<=r.end_ym){count++;ym=addM(ym,1);}
                   const color=r.type==="income"?P.income:P.expense;
                   return(
-                    <div key={r.id} style={{background:"rgba(255,255,255,0.03)",border:`1px solid rgba(${hexRgb(color)},0.2)`,borderRadius:12,padding:"14px 18px",display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:10}}>
+                    <div key={r.id} style={{background:"#f1f5f9",border:`1px solid rgba(${hexRgb(color)},0.2)`,borderRadius:12,padding:"14px 18px",display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:10}}>
                       <div>
                         <div style={{fontWeight:800,fontSize:14,color:P.text,marginBottom:3}}>{r.note}</div>
                         <div style={{fontSize:12,color:P.sub,fontWeight:600}}>{r.cat} · {lbl(r.start_ym)} → {lbl(r.end_ym)} · {count} meses</div>
@@ -1441,7 +1441,7 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
             <div style={S.secT}>Resumo — Próximos 6 Meses</div>
             <ResponsiveContainer width="100%" height={mob?180:210}>
               <BarChart data={cashFlow}>
-                <CartesianGrid stroke="rgba(255,255,255,0.05)" vertical={false}/>
+                <CartesianGrid stroke="#ffffff" vertical={false}/>
                 <XAxis dataKey="label" tick={{fontSize:11,fill:P.muted,fontWeight:600}} axisLine={false} tickLine={false}/>
                 <YAxis tick={{fontSize:10,fill:P.muted}} axisLine={false} tickLine={false} tickFormatter={v=>"R$"+(v/1000).toFixed(0)+"k"}/>
                 <Tooltip content={<CTooltip/>}/>
@@ -1469,7 +1469,7 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
                 <div style={{marginTop:14}}>
                   <div style={{display:"grid",gridTemplateColumns:mob?"1fr 1fr":"repeat(auto-fill,minmax(180px,1fr))",gap:7,marginBottom:14}}>
                     {cf.cats.map((c,i)=>(
-                      <div key={i} style={{display:"flex",justifyContent:"space-between",padding:"8px 12px",borderRadius:9,background:c.est?"rgba(147,197,253,0.06)":"rgba(255,255,255,0.04)",border:`1px solid ${c.est?`rgba(${hexRgb(P.surplus)},0.25)`:P.border}`}}>
+                      <div key={i} style={{display:"flex",justifyContent:"space-between",padding:"8px 12px",borderRadius:9,background:c.est?"rgba(37,99,235,0.05)":"#f1f5f9",border:`1px solid ${c.est?`rgba(${hexRgb(P.surplus)},0.25)`:P.border}`}}>
                         <span style={{fontSize:12,color:P.sub,fontWeight:600}}>{c.cat}{c.est&&<span style={{color:P.surplus,fontWeight:700,marginLeft:5,fontSize:10}}>est.</span>}</span>
                         <span style={{fontSize:13,fontWeight:800,color:c.est?P.surplus:P.expense}}>{fmt(c.v)}</span>
                       </div>
@@ -1495,7 +1495,7 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
                               <td style={S.td}><span style={{fontSize:12,fontWeight:700,color:stStyle.color}}>{stStyle.label}</span></td>
                               <td style={S.td}>
                                 {st!=="confirmed"&&(
-                                  <button style={{...S.btn(st==="future"?P.muted:P.income),padding:"3px 10px",fontSize:11,color:st==="future"?P.text:"#08080f"}}
+                                  <button style={{...S.btn(st==="future"?P.muted:P.income),padding:"3px 10px",fontSize:11,color:st==="future"?P.text:"#f8fafc"}}
                                     onClick={()=>openConfirm(e)}>✓ Confirmar</button>
                                 )}
                               </td>
@@ -1524,7 +1524,7 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
                 {label:"Ativos c/ Cotação",value:invs.filter(i=>i.ticker&&marketPrices[i.ticker?.toUpperCase()]).length,color:P.surplus,
                   sub:`de ${invs.length} no total`, isCount:true},
               ].map(c=>(
-                <div key={c.label} style={{background:`linear-gradient(135deg,rgba(${hexRgb(c.color)},0.1),rgba(0,0,0,0.4))`,border:`1px solid rgba(${hexRgb(c.color)},0.25)`,borderRadius:14,padding:"14px 18px"}}>
+                <div key={c.label} style={{background:`linear-gradient(135deg,rgba(${hexRgb(c.color)},0.1),rgba(255,255,255,0.85))`,border:`1px solid rgba(${hexRgb(c.color)},0.25)`,borderRadius:14,padding:"14px 18px"}}>
                   <div style={{fontSize:10,textTransform:"uppercase",letterSpacing:2,color:P.muted,marginBottom:4,fontWeight:700}}>{c.label}</div>
                   <div style={{fontSize:c.isCount?28:20,fontWeight:900,color:c.color,lineHeight:1}}>{c.isCount?c.value:fmt(c.value)}</div>
                   <div style={{fontSize:11,color:P.muted,marginTop:3,fontWeight:500}}>{c.sub}</div>
@@ -1583,7 +1583,7 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
               <button style={S.btn(P.invest)} onClick={addInv}>+ Registrar</button>
             </div>
             {["Ações","FIIs","ETF","BDR","Cripto"].includes(invF.type)&&(
-              <div style={{fontSize:12,color:P.surplus,padding:"7px 12px",background:"rgba(147,197,253,0.07)",borderRadius:10,fontWeight:600,marginTop:4}}>
+              <div style={{fontSize:12,color:P.surplus,padding:"7px 12px",background:"rgba(37,99,235,0.06)",borderRadius:10,fontWeight:600,marginTop:4}}>
                 💡 Para <strong>{invF.type}</strong> a rentabilidade é variável. Informe o Ticker e a Quantidade para acompanhar a cotação de mercado automaticamente.
               </div>
             )}
@@ -1595,7 +1595,7 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
               <div style={S.secT}>Patrimônio Acumulado por Aporte</div>
               <ResponsiveContainer width="100%" height={mob?200:240}>
                 <BarChart data={investAccum}>
-                  <CartesianGrid stroke="rgba(255,255,255,0.05)" vertical={false}/>
+                  <CartesianGrid stroke="#ffffff" vertical={false}/>
                   <XAxis dataKey="label" tick={{fontSize:10,fill:P.muted,fontWeight:600}} axisLine={false} tickLine={false}/>
                   <YAxis tick={{fontSize:10,fill:P.muted}} axisLine={false} tickLine={false} tickFormatter={v=>"R$"+(v/1000).toFixed(0)+"k"} width={65}/>
                   <Tooltip content={<CTooltip/>}/>
@@ -1623,7 +1623,7 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
                       <stop offset="100%" stopColor={P.gold} stopOpacity={0}/>
                     </linearGradient>
                   </defs>
-                  <CartesianGrid stroke="rgba(255,255,255,0.05)" vertical={false}/>
+                  <CartesianGrid stroke="#ffffff" vertical={false}/>
                   <XAxis dataKey="label" tick={{fontSize:10,fill:P.muted,fontWeight:600}} axisLine={false} tickLine={false}/>
                   <YAxis tick={{fontSize:10,fill:P.muted}} axisLine={false} tickLine={false} tickFormatter={v=>"R$"+(v/1000).toFixed(0)+"k"} width={65}/>
                   <Tooltip content={<CTooltip/>}/>
@@ -1702,7 +1702,7 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
                     <linearGradient id="gI" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={P.income} stopOpacity={0.3}/><stop offset="100%" stopColor={P.income} stopOpacity={0.02}/></linearGradient>
                     <linearGradient id="gE" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={P.expense} stopOpacity={0.3}/><stop offset="100%" stopColor={P.expense} stopOpacity={0.02}/></linearGradient>
                   </defs>
-                  <CartesianGrid stroke="rgba(255,255,255,0.05)" vertical={false}/>
+                  <CartesianGrid stroke="#ffffff" vertical={false}/>
                   <XAxis dataKey="label" tick={{fontSize:10,fill:P.muted,fontWeight:600}} axisLine={false} tickLine={false}/>
                   <YAxis tick={{fontSize:10,fill:P.muted}} axisLine={false} tickLine={false} tickFormatter={v=>"R$"+(v/1000).toFixed(0)+"k"} width={60}/>
                   <Tooltip content={<CTooltip/>}/>
@@ -1718,7 +1718,7 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
               <ResponsiveContainer width="100%" height={mob?200:240}>
                 <BarChart data={monthSummary}>
                   <defs><linearGradient id="gS" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={P.surplus} stopOpacity={0.9}/><stop offset="100%" stopColor={P.surplus} stopOpacity={0.3}/></linearGradient></defs>
-                  <CartesianGrid stroke="rgba(255,255,255,0.05)" vertical={false}/>
+                  <CartesianGrid stroke="#ffffff" vertical={false}/>
                   <XAxis dataKey="label" tick={{fontSize:10,fill:P.muted,fontWeight:600}} axisLine={false} tickLine={false}/>
                   <YAxis tick={{fontSize:10,fill:P.muted}} axisLine={false} tickLine={false} tickFormatter={v=>"R$"+(v/1000).toFixed(0)+"k"} width={60}/>
                   <Tooltip content={<CTooltip/>}/>
@@ -1731,7 +1731,7 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
               <div style={S.secT}>Evolução Receitas × Despesas</div>
               <ResponsiveContainer width="100%" height={mob?200:240}>
                 <LineChart data={monthSummary}>
-                  <CartesianGrid stroke="rgba(255,255,255,0.05)" vertical={false}/>
+                  <CartesianGrid stroke="#ffffff" vertical={false}/>
                   <XAxis dataKey="label" tick={{fontSize:10,fill:P.muted,fontWeight:600}} axisLine={false} tickLine={false}/>
                   <YAxis tick={{fontSize:10,fill:P.muted}} axisLine={false} tickLine={false} tickFormatter={v=>"R$"+(v/1000).toFixed(0)+"k"} width={60}/>
                   <Tooltip content={<CTooltip/>}/>
@@ -1747,7 +1747,7 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
                 <div style={S.secT}>Patrimônio por Tipo de Ativo</div>
                 <ResponsiveContainer width="100%" height={mob?200:240}>
                   <BarChart data={investAccum}>
-                    <CartesianGrid stroke="rgba(255,255,255,0.05)" vertical={false}/>
+                    <CartesianGrid stroke="#ffffff" vertical={false}/>
                     <XAxis dataKey="label" tick={{fontSize:10,fill:P.muted,fontWeight:600}} axisLine={false} tickLine={false}/>
                     <YAxis tick={{fontSize:10,fill:P.muted}} axisLine={false} tickLine={false} tickFormatter={v=>"R$"+(v/1000).toFixed(0)+"k"} width={60}/>
                     <Tooltip content={<CTooltip/>}/>
@@ -1785,7 +1785,7 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
               <div onClick={()=>document.getElementById("importFileInput").click()} style={{
                 border:`2px dashed rgba(${hexRgb(P.gold)},0.35)`,borderRadius:14,
                 padding:"40px 24px",textAlign:"center",cursor:"pointer",
-                background:"rgba(251,191,36,0.04)",transition:"border 0.2s",
+                background:"rgba(22,163,74,0.05)",transition:"border 0.2s",
               }}>
                 <div style={{fontSize:44,marginBottom:12}}>📄</div>
                 <div style={{fontSize:15,fontWeight:800,color:P.text,marginBottom:6}}>Clique para selecionar o arquivo</div>
@@ -1795,10 +1795,10 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
                   onChange={e=>{const f=e.target.files?.[0];if(f)handleImportFile(f);e.target.value="";}}/>
               </div>
 
-              {importError&&<div style={{marginTop:14,fontSize:13,color:P.expense,padding:"10px 14px",background:"rgba(252,165,165,0.08)",borderRadius:10,fontWeight:600}}>⚠️ {importError}</div>}
+              {importError&&<div style={{marginTop:14,fontSize:13,color:P.expense,padding:"10px 14px",background:"rgba(220,38,38,0.07)",borderRadius:10,fontWeight:600}}>⚠️ {importError}</div>}
             </div>
 
-            <div style={{...S.card,background:"rgba(255,255,255,0.02)"}}>
+            <div style={{...S.card,background:"#f8fafc"}}>
               <div style={{fontSize:11,fontWeight:800,color:P.muted,marginBottom:12,textTransform:"uppercase",letterSpacing:1}}>Como funciona</div>
               <div style={{display:"grid",gridTemplateColumns:mob?"1fr":"repeat(3,1fr)",gap:12}}>
                 {[
@@ -1806,7 +1806,7 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
                   {icon:"2️⃣",title:"IA analisa",desc:"Claude lê o arquivo e identifica todos os seus ativos automaticamente"},
                   {icon:"3️⃣",title:"Confirme",desc:"Revise os dados, edite se necessário e salve no seu portfólio"},
                 ].map(s=>(
-                  <div key={s.title} style={{padding:"16px",borderRadius:12,background:"rgba(255,255,255,0.03)",border:`1px solid ${P.border}`}}>
+                  <div key={s.title} style={{padding:"16px",borderRadius:12,background:"#f1f5f9",border:`1px solid ${P.border}`}}>
                     <div style={{fontSize:24,marginBottom:8}}>{s.icon}</div>
                     <div style={{fontSize:13,fontWeight:800,color:P.text,marginBottom:4}}>{s.title}</div>
                     <div style={{fontSize:12,color:P.sub,lineHeight:1.5}}>{s.desc}</div>
@@ -1827,7 +1827,7 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
 
           {/* STEP: preview */}
           {importStep==="preview"&&<>
-            <div style={{...S.card,marginBottom:14,background:"rgba(110,231,160,0.05)",border:`1px solid rgba(${hexRgb(P.income)},0.2)`}}>
+            <div style={{...S.card,marginBottom:14,background:"rgba(22,163,74,0.05)",border:`1px solid rgba(${hexRgb(P.income)},0.2)`}}>
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:12}}>
                 <div>
                   <div style={{fontWeight:900,fontSize:15,color:P.income,marginBottom:3}}>
@@ -1923,7 +1923,7 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
 
       {/* ── Modal de Confirmação ── */}
       {confirmModal&&(
-        <div style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.75)",zIndex:500,display:"flex",alignItems:"center",justifyContent:"center",padding:20}}
+        <div style={{position:"fixed",inset:0,background:"rgba(15,23,42,0.5)",zIndex:500,display:"flex",alignItems:"center",justifyContent:"center",padding:20}}
           onClick={e=>{if(e.target===e.currentTarget)setConfirmModal(null);}}>
           <div style={{...S.card,width:"100%",maxWidth:420,background:"#0f0f18",border:`1px solid rgba(${hexRgb(P.income)},0.3)`}}>
             <div style={{fontSize:15,fontWeight:900,color:P.income,marginBottom:4}}>✓ Confirmar Pagamento</div>
