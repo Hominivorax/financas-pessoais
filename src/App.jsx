@@ -28,6 +28,19 @@ function addM(s, n) {
 function lbl(s) { const [y, m] = s.split("-"); return `${MO[+m - 1]}/${y.slice(2)}`; }
 function hexRgb(h) { return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(","); }
 
+// Seletor de mês (AAAA-MM) em <select>, no lugar de <input type="month">,
+// que alguns navegadores e automações escondem ou não deixam preencher.
+function MonthSelect({ value, onChange, style }) {
+  const opts = [];
+  for (let i = -36; i <= 60; i++) opts.push(addM(TODAY_YM, i));
+  if (value && !opts.includes(value)) { opts.push(value); opts.sort(); }
+  return (
+    <select style={style} value={value || ""} onChange={e => onChange(e.target.value)}>
+      {opts.map(m => <option key={m} value={m}>{lbl(m)}</option>)}
+    </select>
+  );
+}
+
 // ── Hook: window width ────────────────────────────────────────────────────────
 function useWidth() {
   const [w, setW] = useState(window.innerWidth);
@@ -499,10 +512,17 @@ function Dashboard({ session }) {
       .sort((a,b) => b.ym.localeCompare(a.ym))
   , [filtered, searchTxt]);
 
+  // Mostra a lista em blocos de 50 para a página não ficar pesada
+  const PAGE = 50;
+  const lancKey = `${filterYM}|${filterCat}|${searchTxt}`;            // volta a 50 quando o filtro muda
+  const [lancLim, setLancLim] = useState({ key: lancKey, n: PAGE });
+  const lancLimit = lancLim.key === lancKey ? lancLim.n : PAGE;
+  const lancShown = useMemo(() => lancRows.slice(0, lancLimit), [lancRows, lancLimit]);
+
   // Seleção em lote
   const toggleSel  = id => setSelTx(p => { const n = new Set(p); n.has(id) ? n.delete(id) : n.add(id); return n; });
-  const allSelected = lancRows.length > 0 && lancRows.every(e => selTx.has(e.id));
-  const toggleAll  = () => setSelTx(allSelected ? new Set() : new Set(lancRows.map(e => e.id)));
+  const allSelected = lancShown.length > 0 && lancShown.every(e => selTx.has(e.id));
+  const toggleAll  = () => setSelTx(allSelected ? new Set() : new Set(lancShown.map(e => e.id)));
   const clearSel   = () => setSelTx(new Set());
 
   // Drill-down: click pie slice → go to lançamentos filtered by that cat
@@ -1184,16 +1204,14 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
                   {txF.modo==="recorrente"?"Mês de Início":
                    txF.modo==="parcelado"?"1ª Parcela em":"Mês"}
                 </label>
-                <input style={S.inp} type="month" value={txF.ym}
-                  onChange={e=>setTxF(f=>({...f,ym:e.target.value}))}/>
+                <MonthSelect style={S.sel} value={txF.ym} onChange={v=>setTxF(f=>({...f,ym:v}))}/>
               </div>
 
               {/* Mês fim — só para recorrente */}
               {txF.modo==="recorrente"&&(
                 <div style={{...S.fGrp,minWidth:140}}>
                   <label style={S.fLbl}>Mês de Encerramento</label>
-                  <input style={S.inp} type="month" value={txF.endYM||addM(txF.ym,11)}
-                    onChange={e=>setTxF(f=>({...f,endYM:e.target.value}))}/>
+                  <MonthSelect style={S.sel} value={txF.endYM||addM(txF.ym,11)} onChange={v=>setTxF(f=>({...f,endYM:v}))}/>
                 </div>
               )}
 
@@ -1283,7 +1301,7 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
                   {["Mês","Tipo","Categoria","Descrição","Valor","Status",""].map((h,i)=><th key={i} style={S.th}>{h}</th>)}
                 </tr></thead>
                 <tbody>
-                  {lancRows.map(e=>{
+                  {lancShown.map(e=>{
                     const st = txStatus(e);
                     const stStyle = {
                       confirmed: {color:P.income,  label:"✓ Pago"},
@@ -1317,6 +1335,12 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
                 </tbody>
               </table>
             </div>
+            {lancRows.length>lancShown.length&&(
+              <div style={{display:"flex",justifyContent:"center",alignItems:"center",gap:12,marginTop:12,flexWrap:"wrap"}}>
+                <span style={{fontSize:12,color:P.sub,fontWeight:600}}>Mostrando {lancShown.length} de {lancRows.length}</span>
+                <button style={{...S.btn(P.muted),padding:"6px 14px",fontSize:12,color:P.text}} onClick={()=>setLancLim({key:lancKey,n:lancLimit+PAGE})}>Mostrar mais</button>
+              </div>
+            )}
             <div style={{display:"flex",gap:20,marginTop:12,padding:"10px 10px 0",borderTop:`1px solid ${P.border}`,flexWrap:"wrap"}}>
               <span style={{fontSize:13,color:P.sub,fontWeight:600}}>Receitas: <strong style={{color:P.income}}>{fmt(totInc)}</strong></span>
               <span style={{fontSize:13,color:P.sub,fontWeight:600}}>Despesas: <strong style={{color:P.expense}}>{fmt(totExp)}</strong></span>
@@ -1417,11 +1441,11 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
               </div>
               <div style={S.fGrp}>
                 <label style={S.fLbl}>Início</label>
-                <input style={S.inp} type="month" value={recF.startYM} onChange={e=>setRecF(f=>({...f,startYM:e.target.value}))}/>
+                <MonthSelect style={S.sel} value={recF.startYM} onChange={v=>setRecF(f=>({...f,startYM:v}))}/>
               </div>
               <div style={S.fGrp}>
                 <label style={S.fLbl}>Até</label>
-                <input style={S.inp} type="month" value={recF.endYM} onChange={e=>setRecF(f=>({...f,endYM:e.target.value}))}/>
+                <MonthSelect style={S.sel} value={recF.endYM} onChange={v=>setRecF(f=>({...f,endYM:v}))}/>
               </div>
               <div style={{...S.fGrp,flex:2}}>
                 <label style={S.fLbl}>Descrição</label>
@@ -1577,8 +1601,7 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
               )}
               <div style={S.fGrp}>
                 <label style={S.fLbl}>Data Aporte</label>
-                <input style={S.inp} type="month" value={invF.ym}
-                  onChange={e=>setInvF(f=>({...f,ym:e.target.value}))}/>
+                <MonthSelect style={S.sel} value={invF.ym} onChange={v=>setInvF(f=>({...f,ym:v}))}/>
               </div>
               <button style={S.btn(P.invest)} onClick={addInv}>+ Registrar</button>
             </div>
@@ -1894,8 +1917,7 @@ Retorne APENAS o JSON array, sem nenhum texto adicional.`;
                             onChange={e=>setImportItems(p=>p.map((i,j)=>j===idx?{...i,return_rate:+e.target.value}:i))}/>
                         </td>
                         <td style={S.td}>
-                          <input style={{...S.inp,fontSize:12,padding:"5px 8px",width:120}} type="month" value={item.ym}
-                            onChange={e=>setImportItems(p=>p.map((i,j)=>j===idx?{...i,ym:e.target.value}:i))}/>
+                          <MonthSelect style={{...S.sel,fontSize:12,padding:"5px 8px",width:120}} value={item.ym} onChange={v=>setImportItems(p=>p.map((i,j)=>j===idx?{...i,ym:v}:i))}/>
                         </td>
                       </tr>
                     ))}
